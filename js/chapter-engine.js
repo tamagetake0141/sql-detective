@@ -1,0 +1,13 @@
+// Chapter catalogue and common progress rules. Released chapters are explicitly listed.
+export const catalog = [
+ ['chapter00','00','新人探偵の研修'],['chapter01','01','消えた売上金'],['chapter02','02','深夜の侵入者'],['chapter03','03','偽りの顧客名簿'],['chapter04','04','怪しい商品ランキング'],['chapter05','05','消えた在庫の謎'],['chapter06','06','架空請求の罠'],['chapter07','07','つながる二つの事件'],['chapter08','08','容疑者の共通点'],['chapter09','09','偽装された取引'],['chapter10','10','存在しない契約'],['chapter11','11','改ざんされた記録'],['final','12','データが語る真実']
+].map(([id,number,title])=>({id,number,title,released:true}));
+export function chapterRules(c){return c.rules ?? {openingEvidence:'E001',contradiction:{statement:'T003',evidence:'E004'},deduction:{cause:'c',proofs:['E004','E005','E006']}};}
+export const topicIds=c=>c.people.flatMap(p=>p.topics.map(t=>t.id));
+export const extraIds=c=>c.extra.map(x=>x.id);
+export const previousChapter=id=>catalog[catalog.findIndex(x=>x.id===id)-1]?.id;
+export const nextChapter=id=>{const i=catalog.findIndex(x=>x.id===id);return i<0?null:catalog[i+1]??null;};
+export function chapterStatus(entry,state,previousCleared=false){return !entry.released?'locked':state?.chapter===entry.id?(state.cleared?'cleared':'active'):previousChapter(entry.id)&&!previousCleared?'locked':'available';}
+export async function fetchChapter(id,fetcher=fetch){const entry=catalog.find(x=>x.id===id&&x.released);if(!entry)throw Error('この事件はまだ公開されていません。');const r=await fetcher(new URL('../data/'+id+'.json',import.meta.url));if(!r.ok)throw Error('事件データを取得できません');const c=await r.json();if(c.id!==id)throw Error('事件IDが一致しません');return c;}
+export function advanceDialogue(s,c){const ending=s.scene==='ending';if(!ending&&s.scene!=='intro')return false;const seq=ending?c.ending:c.intro;if(s.line+1<seq.length)s.line++;else{if(ending){s.scene='closed';s.cleared=true;}else{s.evidence[chapterRules(c).openingEvidence]??={};s.scene='interview';}s.line=0;}return true;}
+export function backlog(s,c){if(!s)return [];const out=[];const add=(speaker,text,section)=>out.push({speaker,text,section});const count=s.scene==='intro'?s.line+1:c.intro.length;for(const [speaker,text] of c.intro.slice(0,count))add(speaker,text,'事件導入');for(const id of s.interviews){for(const p of c.people){const q=p.topics.find(q=>q.id===id);if(q)add(p.name,q.text,'聞き込み');}}for(const t of c.tasks.filter(t=>s.tasks.includes(t.id)))for(const [speaker,text] of t.after??[])add(speaker,text,'SQL捜査 '+t.id);for(const id of Object.keys(s.evidence)){const x=c.extra.find(x=>x.id===id);if(x)add(x.speaker,x.text,'追加調査');}const end=s.scene==='closed'?c.ending.length:s.scene==='ending'?s.line+1:0;for(const [speaker,text] of c.ending.slice(0,end))add(speaker,text,'後日談');return out;}

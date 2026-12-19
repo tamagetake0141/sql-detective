@@ -1,0 +1,17 @@
+{
+  "name": "sql-detective",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/serve.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
+  },
+  "dependencies": {
+    "sql.js": "1.13.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,1331 @@
+{
+  "datasets": {
+    "sales": {
+      "label": "売上管理",
+      "tables": [
+        {
+          "name": "商品表",
+          "definition": "商品ID TEXT PRIMARY KEY, 商品名 TEXT, 分類 TEXT, 単価 INTEGER",
+          "columns": [
+            "商品ID",
+            "商品名",
+            "分類",
+            "単価"
+          ],
+          "rows": [
+            [
+              "P1",
+              "ケーブル",
+              "周辺",
+              1200
+            ],
+            [
+              "P2",
+              "端末",
+              "本体",
+              24000
+            ],
+            [
+              "P3",
+              "ケース",
+              "周辺",
+              800
+            ],
+            [
+              "P4",
+              "電池",
+              "消耗",
+              400
+            ],
+            [
+              "P5",
+              "机",
+              "備品",
+              4500
+            ]
+          ]
+        },
+        {
+          "name": "売上表",
+          "definition": "売上ID TEXT PRIMARY KEY, 商品ID TEXT REFERENCES 商品表(商品ID), 数量 INTEGER, 店舗 TEXT, 状態 TEXT",
+          "columns": [
+            "売上ID",
+            "商品ID",
+            "数量",
+            "店舗",
+            "状態"
+          ],
+          "rows": [
+            [
+              "S1",
+              "P1",
+              8,
+              "北",
+              "完了"
+            ],
+            [
+              "S2",
+              "P2",
+              2,
+              "北",
+              "完了"
+            ],
+            [
+              "S3",
+              "P3",
+              5,
+              "南",
+              "完了"
+            ],
+            [
+              "S4",
+              "P1",
+              3,
+              "南",
+              "取消"
+            ],
+            [
+              "S5",
+              "P4",
+              20,
+              "南",
+              "完了"
+            ],
+            [
+              "S6",
+              "P2",
+              1,
+              "東",
+              "完了"
+            ],
+            [
+              "S7",
+              "P5",
+              1,
+              "東",
+              "取消"
+            ]
+          ]
+        }
+      ]
+    },
+    "products": {
+      "label": "商品管理",
+      "tables": [
+        {
+          "name": "商品表",
+          "definition": "商品ID TEXT PRIMARY KEY, 商品名 TEXT, 分類ID TEXT REFERENCES 分類表(分類ID), 単価 INTEGER, 在庫 INTEGER",
+          "columns": [
+            "商品ID",
+            "商品名",
+            "分類ID",
+            "単価",
+            "在庫"
+          ],
+          "rows": [
+            [
+              "P1",
+              "ノート",
+              "C1",
+              200,
+              30
+            ],
+            [
+              "P2",
+              "ペン",
+              "C1",
+              100,
+              40
+            ],
+            [
+              "P3",
+              "ファイル",
+              "C1",
+              350,
+              10
+            ],
+            [
+              "P4",
+              "マウス",
+              "C2",
+              1800,
+              5
+            ],
+            [
+              "P5",
+              "台灯",
+              "C3",
+              3200,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "分類表",
+          "definition": "分類ID TEXT PRIMARY KEY, 分類名 TEXT",
+          "columns": [
+            "分類ID",
+            "分類名"
+          ],
+          "rows": [
+            [
+              "C1",
+              "文具"
+            ],
+            [
+              "C2",
+              "電子"
+            ],
+            [
+              "C3",
+              "備品"
+            ],
+            [
+              "C4",
+              "食品"
+            ]
+          ]
+        }
+      ]
+    },
+    "clients": {
+      "label": "顧客管理",
+      "tables": [
+        {
+          "name": "顧客表",
+          "definition": "顧客ID TEXT PRIMARY KEY, 顧客名 TEXT, 地区 TEXT, 区分 TEXT",
+          "columns": [
+            "顧客ID",
+            "顧客名",
+            "地区",
+            "区分"
+          ],
+          "rows": [
+            [
+              "C1",
+              "星野商店",
+              "北",
+              "一般"
+            ],
+            [
+              "C2",
+              "試験A",
+              "北",
+              "仮"
+            ],
+            [
+              "C3",
+              "試験B",
+              "南",
+              "仮"
+            ],
+            [
+              "C4",
+              "試験AB",
+              "南",
+              "仮"
+            ],
+            [
+              "C5",
+              "月野工房",
+              "南",
+              "一般"
+            ],
+            [
+              "C6",
+              "森工房",
+              "東",
+              "一般"
+            ]
+          ]
+        },
+        {
+          "name": "注文表",
+          "definition": "注文ID TEXT PRIMARY KEY, 顧客ID TEXT REFERENCES 顧客表(顧客ID), 金額 INTEGER",
+          "columns": [
+            "注文ID",
+            "顧客ID",
+            "金額"
+          ],
+          "rows": [
+            [
+              "O1",
+              "C1",
+              16000
+            ],
+            [
+              "O2",
+              "C1",
+              8000
+            ],
+            [
+              "O3",
+              "C5",
+              22000
+            ],
+            [
+              "O4",
+              "C6",
+              4000
+            ]
+          ]
+        }
+      ]
+    },
+    "stock": {
+      "label": "在庫管理",
+      "tables": [
+        {
+          "name": "在庫表",
+          "definition": "棚ID TEXT PRIMARY KEY, 区分 TEXT, 数量 INTEGER",
+          "columns": [
+            "棚ID",
+            "区分",
+            "数量"
+          ],
+          "rows": [
+            [
+              "A1",
+              "通常",
+              24
+            ],
+            [
+              "A2",
+              "通常",
+              20
+            ],
+            [
+              "A3",
+              "通常",
+              16
+            ],
+            [
+              "H1",
+              "保留",
+              12
+            ],
+            [
+              "H2",
+              "保留",
+              8
+            ]
+          ]
+        },
+        {
+          "name": "移動表",
+          "definition": "移動ID TEXT PRIMARY KEY, 移動元 TEXT, 移動先 TEXT, 数量 INTEGER",
+          "columns": [
+            "移動ID",
+            "移動元",
+            "移動先",
+            "数量"
+          ],
+          "rows": [
+            [
+              "M1",
+              "A1",
+              "H1",
+              7
+            ],
+            [
+              "M2",
+              "A2",
+              "H1",
+              5
+            ],
+            [
+              "M3",
+              "A3",
+              "H2",
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    "vendors": {
+      "label": "取引先管理",
+      "tables": [
+        {
+          "name": "取引先表",
+          "definition": "取引先ID TEXT PRIMARY KEY, 名称 TEXT, 地区 TEXT",
+          "columns": [
+            "取引先ID",
+            "名称",
+            "地区"
+          ],
+          "rows": [
+            [
+              "V1",
+              "星浜設備",
+              "北"
+            ],
+            [
+              "V2",
+              "月波整備",
+              "南"
+            ],
+            [
+              "V3",
+              "青海物流",
+              "北"
+            ],
+            [
+              "V4",
+              "夕凪商会",
+              "東"
+            ]
+          ]
+        },
+        {
+          "name": "請求表",
+          "definition": "請求ID TEXT PRIMARY KEY, 取引先ID TEXT REFERENCES 取引先表(取引先ID), 金額 INTEGER, 状態 TEXT",
+          "columns": [
+            "請求ID",
+            "取引先ID",
+            "金額",
+            "状態"
+          ],
+          "rows": [
+            [
+              "I1",
+              "V1",
+              60000,
+              "確定"
+            ],
+            [
+              "I2",
+              "V1",
+              55000,
+              "確定"
+            ],
+            [
+              "I3",
+              "V2",
+              45000,
+              "確定"
+            ],
+            [
+              "I4",
+              "V3",
+              80000,
+              "取消"
+            ],
+            [
+              "I5",
+              "V3",
+              35000,
+              "確定"
+            ]
+          ]
+        },
+        {
+          "name": "契約表",
+          "definition": "取引先ID TEXT PRIMARY KEY REFERENCES 取引先表(取引先ID), 状態 TEXT",
+          "columns": [
+            "取引先ID",
+            "状態"
+          ],
+          "rows": [
+            [
+              "V1",
+              "有効"
+            ],
+            [
+              "V2",
+              "取消"
+            ],
+            [
+              "V4",
+              "有効"
+            ]
+          ]
+        }
+      ]
+    },
+    "ex": {
+      "label": "EX・保全照会",
+      "tables": [
+        {
+          "name": "請求表",
+          "definition": "請求ID TEXT PRIMARY KEY, 拠点 TEXT, 検収ID TEXT, 金額 INTEGER, 状態 TEXT",
+          "columns": [
+            "請求ID",
+            "拠点",
+            "検収ID",
+            "金額",
+            "状態"
+          ],
+          "rows": [
+            [
+              "X01",
+              "北",
+              "T01",
+              45000,
+              "支払済"
+            ],
+            [
+              "X02",
+              "南",
+              "T02",
+              32000,
+              "支払済"
+            ],
+            [
+              "X03",
+              "北",
+              "T00",
+              48000,
+              "支払済"
+            ],
+            [
+              "X04",
+              "東",
+              "T04",
+              52000,
+              "支払済"
+            ],
+            [
+              "X05",
+              "北",
+              "T05",
+              64000,
+              "支払済"
+            ],
+            [
+              "X06",
+              "東",
+              "T06",
+              46000,
+              "支払済"
+            ],
+            [
+              "X07",
+              "東",
+              "T07",
+              18000,
+              "取消"
+            ]
+          ]
+        },
+        {
+          "name": "検収表",
+          "definition": "検収ID TEXT PRIMARY KEY, 拠点 TEXT, 確認額 INTEGER, 確認状態 TEXT",
+          "columns": [
+            "検収ID",
+            "拠点",
+            "確認額",
+            "確認状態"
+          ],
+          "rows": [
+            [
+              "T01",
+              "北",
+              45000,
+              "有効"
+            ],
+            [
+              "T02",
+              "南",
+              32000,
+              "有効"
+            ],
+            [
+              "T04",
+              "東",
+              52000,
+              "取消"
+            ],
+            [
+              "T05",
+              "北",
+              64000,
+              "有効"
+            ],
+            [
+              "T06",
+              "南",
+              46000,
+              "有効"
+            ],
+            [
+              "T07",
+              "東",
+              18000,
+              "有効"
+            ]
+          ]
+        },
+        {
+          "name": "指示表",
+          "definition": "指示ID TEXT PRIMARY KEY, 請求ID TEXT REFERENCES 請求表(請求ID), 発信者 TEXT, 内容 TEXT, 署名確認 TEXT",
+          "columns": [
+            "指示ID",
+            "請求ID",
+            "発信者",
+            "内容",
+            "署名確認"
+          ],
+          "rows": [
+            [
+              "D01",
+              "X03",
+              "坂井",
+              "検収省略",
+              "済"
+            ],
+            [
+              "D02",
+              "X04",
+              "坂井",
+              "検収省略",
+              "済"
+            ],
+            [
+              "D03",
+              "X06",
+              "坂井",
+              "検収省略",
+              "済"
+            ],
+            [
+              "D04",
+              "X01",
+              "宮原",
+              "通常確認",
+              "済"
+            ],
+            [
+              "D05",
+              "X07",
+              "坂井",
+              "検収省略",
+              "未確認"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "P01",
+      "dataset": "sales",
+      "level": 2,
+      "skills": [
+        "SELECT"
+      ],
+      "goal": "商品名と単価を表示。",
+      "sql": "SELECT 商品名, 単価 FROM 商品表",
+      "explain": "必要な列だけ選ぶ操作を射影といいます。"
+    },
+    {
+      "id": "P02",
+      "dataset": "products",
+      "level": 2,
+      "skills": [
+        "WHERE"
+      ],
+      "goal": "単価が200円以上、在庫が10以上の商品IDを抽出。",
+      "sql": "SELECT 商品ID FROM 商品表 WHERE 単価 >= 200 AND 在庫 >= 10",
+      "explain": "ANDは両方の条件を満たす行だけ。"
+    },
+    {
+      "id": "P03",
+      "dataset": "clients",
+      "level": 2,
+      "skills": [
+        "WHERE"
+      ],
+      "goal": "北地区または東地区の一般顧客について顧客IDを表示。",
+      "sql": "SELECT 顧客ID FROM 顧客表 WHERE (地区 = '北' OR 地区 = '東') AND NOT 区分 = '仮'",
+      "explain": "ORの条件を括弧でまとめ、NOTで仮登録を除きます。"
+    },
+    {
+      "id": "P04",
+      "dataset": "sales",
+      "level": 2,
+      "skills": [
+        "JOIN",
+        "算術"
+      ],
+      "goal": "完了売上の売上IDと、単価×数量を金額という列名で表示。",
+      "sql": "SELECT 売上ID, 単価 * 数量 AS 金額 FROM 売上表, 商品表 WHERE 売上表.商品ID = 商品表.商品ID AND 状態 = '完了'",
+      "explain": "共通のキーを使って表を結合します。",
+      "checkNames": true
+    },
+    {
+      "id": "P05",
+      "dataset": "stock",
+      "level": 2,
+      "skills": [
+        "集計"
+      ],
+      "goal": "通常棚の数量合計、棚の数、平均、最大、最小をこの順で表示。",
+      "sql": "SELECT SUM(数量), COUNT(*), AVG(数量), MAX(数量), MIN(数量) FROM 在庫表 WHERE 区分='通常'",
+      "explain": "COUNTは行数、SUMは数量合計です。"
+    },
+    {
+      "id": "P06",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "DISTINCT"
+      ],
+      "goal": "仮登録顧客の地区を重複なしで表示。",
+      "sql": "SELECT DISTINCT 地区 FROM 顧客表 WHERE 区分='仮'",
+      "explain": "DISTINCTは選択された列の組み合わせから重複を除去します。"
+    },
+    {
+      "id": "P07",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "LIKE"
+      ],
+      "goal": "顧客名が試験で始まる顧客IDを表示。",
+      "sql": "SELECT 顧客ID FROM 顧客表 WHERE 顧客名 LIKE '試験%'",
+      "explain": "%は0文字以上の任意の文字列。"
+    },
+    {
+      "id": "P08",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "LIKE"
+      ],
+      "goal": "顧客名が「試験」＋ちょうど1文字の顧客IDを表示。",
+      "sql": "SELECT 顧客ID FROM 顧客表 WHERE 顧客名 LIKE '試験_'",
+      "explain": "_は任意の1文字です。"
+    },
+    {
+      "id": "P09",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "ORDER BY"
+      ],
+      "goal": "商品IDと単価を単価の降順、同額なら商品IDの昇順に並べる。",
+      "sql": "SELECT 商品ID, 単価 FROM 商品表 ORDER BY 単価 DESC, 商品ID ASC",
+      "explain": "ORDER BYの条件は左から優先します。",
+      "ordered": true
+    },
+    {
+      "id": "P10",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "BETWEEN"
+      ],
+      "goal": "単価100円以上350円以下の商品名を表示。",
+      "sql": "SELECT 商品名 FROM 商品表 WHERE 単価 BETWEEN 100 AND 350",
+      "explain": "BETWEENは両端を含みます。"
+    },
+    {
+      "id": "P11",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "IN"
+      ],
+      "goal": "地区が北または南の顧客IDを表示。",
+      "sql": "SELECT 顧客ID FROM 顧客表 WHERE 地区 IN ('北','南')",
+      "explain": "INは候補集合との一致を確認します。"
+    },
+    {
+      "id": "P12",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "IN"
+      ],
+      "goal": "北・南以外の地区の顧客IDを表示。",
+      "sql": "SELECT 顧客ID FROM 顧客表 WHERE 地区 NOT IN ('北','南')",
+      "explain": "NOT INは候補集合に含まれない値を選びます。NULLを含む場合は注意。"
+    },
+    {
+      "id": "P13",
+      "dataset": "stock",
+      "level": 1,
+      "skills": [
+        "GROUP BY"
+      ],
+      "goal": "区分別に数量を合計して、区分と合計を表示。",
+      "sql": "SELECT 区分, SUM(数量) FROM 在庫表 GROUP BY 区分",
+      "explain": "GROUP BYで同じ区分ごとのグループを作ります。"
+    },
+    {
+      "id": "P14",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "GROUP BY",
+        "HAVING"
+      ],
+      "goal": "確定請求の合計10万円以上の取引先IDと合計額を表示。",
+      "sql": "SELECT 取引先ID, SUM(金額) FROM 請求表 WHERE 状態='確定' GROUP BY 取引先ID HAVING SUM(金額)>=100000",
+      "explain": "WHEREで行を、HAVINGで集約後のグループを絞ります。"
+    },
+    {
+      "id": "P15",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "JOIN",
+        "別名"
+      ],
+      "goal": "商品名と分類名を表の別名を使う形で結合して表示。結果が同じ他の結合も可。",
+      "sql": "SELECT p.商品名, c.分類名 FROM 商品表 p JOIN 分類表 c ON p.分類ID=c.分類ID",
+      "explain": "p と c はそのSQL内で使う表名の別名です。"
+    },
+    {
+      "id": "P16",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "副問合せ"
+      ],
+      "goal": "全請求の平均額より高い請求IDを表示。",
+      "sql": "SELECT 請求ID FROM 請求表 WHERE 金額 > (SELECT AVG(金額) FROM 請求表)",
+      "explain": "副問合せで平均値を求め、それを外側の条件で使います。"
+    },
+    {
+      "id": "P17",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "副問合せ",
+        "IN"
+      ],
+      "goal": "有効契約の取引先の請求IDを表示。",
+      "sql": "SELECT 請求ID FROM 請求表 WHERE 取引先ID IN (SELECT 取引先ID FROM 契約表 WHERE 状態='有効')",
+      "explain": "副問合せの結果をINの候補集合にします。"
+    },
+    {
+      "id": "P18",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "EXISTS"
+      ],
+      "goal": "有効契約がある取引先の名称を表示。",
+      "sql": "SELECT v.名称 FROM 取引先表 v WHERE EXISTS (SELECT 1 FROM 契約表 c WHERE c.取引先ID=v.取引先ID AND c.状態='有効')",
+      "explain": "外側の各行に対応する条件を満たす行があれば真です。"
+    },
+    {
+      "id": "P19",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "EXISTS"
+      ],
+      "goal": "有効契約が存在しない取引先の名称を表示。",
+      "sql": "SELECT v.名称 FROM 取引先表 v WHERE NOT EXISTS (SELECT 1 FROM 契約表 c WHERE c.取引先ID=v.取引先ID AND c.状態='有効')",
+      "explain": "NOT EXISTSは条件を満たす行が存在しない時に真です。"
+    },
+    {
+      "id": "P20",
+      "dataset": "stock",
+      "level": 1,
+      "skills": [
+        "INSERT"
+      ],
+      "goal": "棚ID Z1、区分 保留、数量6の行を在庫表へ追加。",
+      "sql": "INSERT INTO 在庫表 (棚ID,区分,数量) VALUES ('Z1','保留',6)",
+      "explain": "VALUESの列の順序に注意。原本は変更されません。",
+      "mode": "write"
+    },
+    {
+      "id": "P21",
+      "dataset": "stock",
+      "level": 1,
+      "skills": [
+        "UPDATE"
+      ],
+      "goal": "保留棚の数量をすべて2増やす。他は変更しない。",
+      "sql": "UPDATE 在庫表 SET 数量=数量+2 WHERE 区分='保留'",
+      "explain": "WHEREを忘れると全行を変更します。",
+      "mode": "write"
+    },
+    {
+      "id": "P22",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "DELETE"
+      ],
+      "goal": "在庫0の商品だけを商品表から削除。",
+      "sql": "DELETE FROM 商品表 WHERE 在庫=0",
+      "explain": "DELETEは行を削除します。",
+      "mode": "write"
+    },
+    {
+      "id": "P23",
+      "dataset": "sales",
+      "level": 1,
+      "skills": [
+        "JOIN",
+        "GROUP BY",
+        "HAVING"
+      ],
+      "goal": "完了売上の店舗別金額を求め、2万円以上の店舗と金額を示す。",
+      "sql": "SELECT s.店舗, SUM(s.数量*p.単価) FROM 売上表 s JOIN 商品表 p ON s.商品ID=p.商品ID WHERE s.状態='完了' GROUP BY s.店舗 HAVING SUM(s.数量*p.単価)>=20000",
+      "explain": "表を結合してから行を絞り、グループ化して集計します。"
+    },
+    {
+      "id": "P24",
+      "dataset": "sales",
+      "level": 2,
+      "skills": [
+        "算術"
+      ],
+      "goal": "単価と、単価の2倍から100を引いた値、単価を2で割った値を順に表示。",
+      "sql": "SELECT 単価, 単価*2-100, 単価/2 FROM 商品表",
+      "explain": "乗除は加減より先。ここでは整数で割り切れる金額を用います。"
+    },
+    {
+      "id": "P25",
+      "dataset": "products",
+      "level": 2,
+      "skills": [
+        "WHERE"
+      ],
+      "goal": "単価が350円未満で分類IDがC2ではない商品のIDを表示。",
+      "sql": "SELECT 商品ID FROM 商品表 WHERE 単価 < 350 AND 分類ID <> 'C2'",
+      "explain": "<>は等しくない、<は境界値を含まない比較です。"
+    },
+    {
+      "id": "P26",
+      "dataset": "sales",
+      "level": 2,
+      "skills": [
+        "WHERE"
+      ],
+      "goal": "数量が10以下の完了売上の売上IDを表示。",
+      "sql": "SELECT 売上ID FROM 売上表 WHERE 数量 <= 10 AND 状態 = '完了'",
+      "explain": "<=は境界値10を含みます。"
+    },
+    {
+      "id": "F01",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "DISTINCT"
+      ],
+      "goal": "仮登録顧客の地区を重複なしで表示。",
+      "sql": "SELECT DISTINCT 地区 FROM 顧客表 WHERE 区分='仮'",
+      "explain": "DISTINCTは選択された列の組み合わせから重複を除去します。",
+      "kind": "fill",
+      "prompt": "SELECT ___ 地区 FROM 顧客表 WHERE 区分='仮'",
+      "options": [
+        "ORDER BY",
+        "DISTINCT",
+        "COUNT",
+        "HAVING"
+      ],
+      "answer": "DISTINCT"
+    },
+    {
+      "id": "F02",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "LIKE"
+      ],
+      "goal": "顧客名が「試験」＋ちょうど1文字の顧客IDを表示。",
+      "sql": "SELECT 顧客ID FROM 顧客表 WHERE 顧客名 LIKE '試験_'",
+      "explain": "_は任意の1文字です。",
+      "kind": "fill",
+      "prompt": "SELECT 顧客ID FROM 顧客表 WHERE 顧客名 LIKE '試験___'",
+      "options": [
+        "%",
+        "*",
+        "_",
+        "?"
+      ],
+      "answer": "_"
+    },
+    {
+      "id": "F03",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "GROUP BY",
+        "HAVING"
+      ],
+      "goal": "確定請求の合計10万円以上の取引先IDと合計額を表示。",
+      "sql": "SELECT 取引先ID, SUM(金額) FROM 請求表 WHERE 状態='確定' GROUP BY 取引先ID HAVING SUM(金額)>=100000",
+      "explain": "WHEREで行を、HAVINGで集約後のグループを絞ります。",
+      "kind": "fill",
+      "prompt": "SELECT 取引先ID,SUM(金額) FROM 請求表 WHERE 状態='確定' GROUP BY 取引先ID ___ SUM(金額)>=100000",
+      "options": [
+        "WHERE",
+        "ORDER BY",
+        "DISTINCT",
+        "HAVING"
+      ],
+      "answer": "HAVING"
+    },
+    {
+      "id": "F04",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "ORDER BY"
+      ],
+      "goal": "商品IDと単価を単価の降順、同額なら商品IDの昇順に並べる。",
+      "sql": "SELECT 商品ID, 単価 FROM 商品表 ORDER BY 単価 DESC, 商品ID ASC",
+      "explain": "ORDER BYの条件は左から優先します。",
+      "ordered": true,
+      "kind": "fill",
+      "prompt": "SELECT 商品ID,単価 FROM 商品表 ORDER BY 単価 ___, 商品ID ASC",
+      "options": [
+        "DESC",
+        "ASC",
+        "DISTINCT",
+        "IN"
+      ],
+      "answer": "DESC"
+    },
+    {
+      "id": "F05",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "EXISTS"
+      ],
+      "goal": "有効契約が存在しない取引先の名称を表示。",
+      "sql": "SELECT v.名称 FROM 取引先表 v WHERE NOT EXISTS (SELECT 1 FROM 契約表 c WHERE c.取引先ID=v.取引先ID AND c.状態='有効')",
+      "explain": "NOT EXISTSは条件を満たす行が存在しない時に真です。",
+      "kind": "fill",
+      "prompt": "SELECT v.名称 FROM 取引先表 v WHERE ___ (SELECT 1 FROM 契約表 c WHERE c.取引先ID=v.取引先ID AND c.状態='有効')",
+      "options": [
+        "EXISTS",
+        "NOT EXISTS",
+        "BETWEEN",
+        "LIKE"
+      ],
+      "answer": "NOT EXISTS"
+    },
+    {
+      "id": "F06",
+      "dataset": "stock",
+      "level": 1,
+      "skills": [
+        "INSERT"
+      ],
+      "goal": "棚ID Z1、区分 保留、数量6の行を在庫表へ追加。",
+      "sql": "INSERT INTO 在庫表 (棚ID,区分,数量) VALUES ('Z1','保留',6)",
+      "explain": "VALUESの列の順序に注意。原本は変更されません。",
+      "mode": "write",
+      "kind": "fill",
+      "prompt": "INSERT INTO 在庫表 (棚ID,区分,数量) ___ ('Z1','保留',6)",
+      "options": [
+        "SET",
+        "FROM",
+        "VALUES",
+        "HAVING"
+      ],
+      "answer": "VALUES"
+    },
+    {
+      "id": "F07",
+      "dataset": "stock",
+      "level": 1,
+      "skills": [
+        "UPDATE"
+      ],
+      "goal": "保留棚の数量をすべて2増やす。他は変更しない。",
+      "sql": "UPDATE 在庫表 SET 数量=数量+2 WHERE 区分='保留'",
+      "explain": "WHEREを忘れると全行を変更します。",
+      "mode": "write",
+      "kind": "fill",
+      "prompt": "UPDATE 在庫表 ___ 数量=数量+2 WHERE 区分='保留'",
+      "options": [
+        "VALUES",
+        "JOIN",
+        "SELECT",
+        "SET"
+      ],
+      "answer": "SET"
+    },
+    {
+      "id": "F08",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "BETWEEN"
+      ],
+      "goal": "単価100円以上350円以下の商品名を表示。",
+      "sql": "SELECT 商品名 FROM 商品表 WHERE 単価 BETWEEN 100 AND 350",
+      "explain": "BETWEENは両端を含みます。",
+      "kind": "fill",
+      "prompt": "SELECT 商品名 FROM 商品表 WHERE 単価 ___ 100 AND 350",
+      "options": [
+        "BETWEEN",
+        "IN",
+        "NOT IN",
+        "EXISTS"
+      ],
+      "answer": "BETWEEN"
+    },
+    {
+      "id": "C01",
+      "dataset": "products",
+      "level": 2,
+      "skills": [
+        "WHERE"
+      ],
+      "goal": "単価が200円以上、在庫が10以上の商品IDを抽出。",
+      "sql": "SELECT 商品ID FROM 商品表 WHERE 単価 >= 200 AND 在庫 >= 10",
+      "explain": "ANDは両方の条件を満たす行だけ。",
+      "kind": "correct",
+      "starter": "SELECT 商品ID FROM 商品表 WHERE 単価 >= 200 OR 在庫 >= 10"
+    },
+    {
+      "id": "C02",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "LIKE"
+      ],
+      "goal": "顧客名が「試験」＋ちょうど1文字の顧客IDを表示。",
+      "sql": "SELECT 顧客ID FROM 顧客表 WHERE 顧客名 LIKE '試験_'",
+      "explain": "_は任意の1文字です。",
+      "kind": "correct",
+      "starter": "SELECT 顧客ID FROM 顧客表 WHERE 顧客名 LIKE '試験%'"
+    },
+    {
+      "id": "C03",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "ORDER BY"
+      ],
+      "goal": "商品IDと単価を単価の降順、同額なら商品IDの昇順に並べる。",
+      "sql": "SELECT 商品ID, 単価 FROM 商品表 ORDER BY 単価 DESC, 商品ID ASC",
+      "explain": "ORDER BYの条件は左から優先します。",
+      "ordered": true,
+      "kind": "correct",
+      "starter": "SELECT 商品ID,単価 FROM 商品表 ORDER BY 単価 ASC, 商品ID ASC"
+    },
+    {
+      "id": "C04",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "GROUP BY",
+        "HAVING"
+      ],
+      "goal": "確定請求の合計10万円以上の取引先IDと合計額を表示。",
+      "sql": "SELECT 取引先ID, SUM(金額) FROM 請求表 WHERE 状態='確定' GROUP BY 取引先ID HAVING SUM(金額)>=100000",
+      "explain": "WHEREで行を、HAVINGで集約後のグループを絞ります。",
+      "kind": "correct",
+      "starter": "SELECT 取引先ID,SUM(金額) FROM 請求表 WHERE 状態='確定' GROUP BY 取引先ID HAVING COUNT(*)>=100000"
+    },
+    {
+      "id": "C05",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "JOIN",
+        "別名"
+      ],
+      "goal": "商品名と分類名を表の別名を使う形で結合して表示。結果が同じ他の結合も可。",
+      "sql": "SELECT p.商品名, c.分類名 FROM 商品表 p JOIN 分類表 c ON p.分類ID=c.分類ID",
+      "explain": "p と c はそのSQL内で使う表名の別名です。",
+      "kind": "correct",
+      "starter": "SELECT p.商品名,c.分類名 FROM 商品表 p, 分類表 c"
+    },
+    {
+      "id": "C06",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "EXISTS"
+      ],
+      "goal": "有効契約が存在しない取引先の名称を表示。",
+      "sql": "SELECT v.名称 FROM 取引先表 v WHERE NOT EXISTS (SELECT 1 FROM 契約表 c WHERE c.取引先ID=v.取引先ID AND c.状態='有効')",
+      "explain": "NOT EXISTSは条件を満たす行が存在しない時に真です。",
+      "kind": "correct",
+      "starter": "SELECT v.名称 FROM 取引先表 v WHERE EXISTS (SELECT 1 FROM 契約表 c WHERE c.取引先ID=v.取引先ID AND c.状態='有効')"
+    },
+    {
+      "id": "C07",
+      "dataset": "stock",
+      "level": 1,
+      "skills": [
+        "UPDATE"
+      ],
+      "goal": "保留棚の数量をすべて2増やす。他は変更しない。",
+      "sql": "UPDATE 在庫表 SET 数量=数量+2 WHERE 区分='保留'",
+      "explain": "WHEREを忘れると全行を変更します。",
+      "mode": "write",
+      "kind": "correct",
+      "starter": "UPDATE 在庫表 SET 数量=数量+2"
+    },
+    {
+      "id": "C08",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "DELETE"
+      ],
+      "goal": "在庫0の商品だけを商品表から削除。",
+      "sql": "DELETE FROM 商品表 WHERE 在庫=0",
+      "explain": "DELETEは行を削除します。",
+      "mode": "write",
+      "kind": "correct",
+      "starter": "DELETE FROM 商品表 WHERE 在庫>0"
+    },
+    {
+      "id": "R01",
+      "dataset": "stock",
+      "level": 2,
+      "skills": [
+        "集計"
+      ],
+      "goal": "通常棚の数量合計、棚の数、平均、最大、最小をこの順で表示。",
+      "sql": "SELECT SUM(数量), COUNT(*), AVG(数量), MAX(数量), MIN(数量) FROM 在庫表 WHERE 区分='通常'",
+      "explain": "COUNTは行数、SUMは数量合計です。",
+      "kind": "predict",
+      "prompt": "SELECT SUM(数量), COUNT(*), AVG(数量), MAX(数量), MIN(数量) FROM 在庫表 WHERE 区分='通常'",
+      "options": [
+        "80 / 5 / 16 / 24 / 8",
+        "3 / 60 / 20 / 24 / 16",
+        "60 / 3 / 20 / 24 / 16"
+      ],
+      "answer": "60 / 3 / 20 / 24 / 16"
+    },
+    {
+      "id": "R02",
+      "dataset": "products",
+      "level": 1,
+      "skills": [
+        "BETWEEN"
+      ],
+      "goal": "単価100円以上350円以下の商品名を表示。",
+      "sql": "SELECT 商品名 FROM 商品表 WHERE 単価 BETWEEN 100 AND 350",
+      "explain": "BETWEENは両端を含みます。",
+      "kind": "predict",
+      "prompt": "SELECT 商品名 FROM 商品表 WHERE 単価 BETWEEN 100 AND 350",
+      "options": [
+        "ペン・マウス",
+        "ノート・ペン・ファイル",
+        "ノート・ファイル"
+      ],
+      "answer": "ノート・ペン・ファイル"
+    },
+    {
+      "id": "R03",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "LIKE"
+      ],
+      "goal": "顧客名が「試験」＋ちょうど1文字の顧客IDを表示。",
+      "sql": "SELECT 顧客ID FROM 顧客表 WHERE 顧客名 LIKE '試験_'",
+      "explain": "_は任意の1文字です。",
+      "kind": "predict",
+      "prompt": "SELECT 顧客ID FROM 顧客表 WHERE 顧客名 LIKE '試験_'",
+      "options": [
+        "C2・C3",
+        "C2・C3・C4",
+        "C4"
+      ],
+      "answer": "C2・C3"
+    },
+    {
+      "id": "R04",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "GROUP BY",
+        "HAVING"
+      ],
+      "goal": "確定請求の合計10万円以上の取引先IDと合計額を表示。",
+      "sql": "SELECT 取引先ID, SUM(金額) FROM 請求表 WHERE 状態='確定' GROUP BY 取引先ID HAVING SUM(金額)>=100000",
+      "explain": "WHEREで行を、HAVINGで集約後のグループを絞ります。",
+      "kind": "predict",
+      "prompt": "SELECT 取引先ID, SUM(金額) FROM 請求表 WHERE 状態='確定' GROUP BY 取引先ID HAVING SUM(金額)>=100000",
+      "options": [
+        "V3 / 115000",
+        "V1 / 60000",
+        "V1 / 115000"
+      ],
+      "answer": "V1 / 115000"
+    },
+    {
+      "id": "R05",
+      "dataset": "vendors",
+      "level": 1,
+      "skills": [
+        "EXISTS"
+      ],
+      "goal": "有効契約が存在しない取引先の名称を表示。",
+      "sql": "SELECT v.名称 FROM 取引先表 v WHERE NOT EXISTS (SELECT 1 FROM 契約表 c WHERE c.取引先ID=v.取引先ID AND c.状態='有効')",
+      "explain": "NOT EXISTSは条件を満たす行が存在しない時に真です。",
+      "kind": "predict",
+      "prompt": "SELECT v.名称 FROM 取引先表 v WHERE NOT EXISTS (SELECT 1 FROM 契約表 c WHERE c.取引先ID=v.取引先ID AND c.状態='有効')",
+      "options": [
+        "青海物流のみ",
+        "月波整備・青海物流",
+        "星浜設備・夕凪商会"
+      ],
+      "answer": "月波整備・青海物流"
+    },
+    {
+      "id": "R06",
+      "dataset": "clients",
+      "level": 1,
+      "skills": [
+        "DISTINCT"
+      ],
+      "goal": "仮登録顧客の地区を重複なしで表示。",
+      "sql": "SELECT DISTINCT 地区 FROM 顧客表 WHERE 区分='仮'",
+      "explain": "DISTINCTは選択された列の組み合わせから重複を除去します。",
+      "kind": "predict",
+      "prompt": "SELECT DISTINCT 地区 FROM 顧客表 WHERE 区分='仮'",
+      "options": [
+        "北・南",
+        "北・南・南",
+        "北・東"
+      ],
+      "answer": "北・南"
+    }
+  ],
+  "ex": [
+    {
+      "id": "XQ1",
+      "goal": "支払済の請求を拠点ごとに集計。合計9万円以上の拠点と金額を表示。",
+      "sql": "SELECT 拠点,SUM(金額) FROM 請求表 WHERE 状態='支払済' GROUP BY 拠点 HAVING SUM(金額)>=90000",
+      "name": "拠点別支払集計",
+      "explain": "北と東が対象。金額だけでは異常の証拠にならない。",
+      "hint": "WHEREで支払済、GROUP BYで拠点別、HAVINGで合計条件。"
+    },
+    {
+      "id": "XQ2",
+      "goal": "支払済なのに、有効な検収（ID・拠点・確認額の三つが一致し確認状態が有効）がない請求ID、検収ID、金額を表示。",
+      "sql": "SELECT p.請求ID,p.検収ID,p.金額 FROM 請求表 p WHERE p.状態='支払済' AND NOT EXISTS (SELECT 1 FROM 検収表 v WHERE v.検収ID=p.検収ID AND v.拠点=p.拠点 AND v.確認額=p.金額 AND v.確認状態='有効')",
+      "name": "独立検収との不一致",
+      "explain": "X03は対応する検収原本なし、X04は取消、X06は拠点違い。共通して有効な裏付けがない。",
+      "hint": "NOT EXISTS の中に照合する条件をすべて含める。"
+    },
+    {
+      "id": "XQ3",
+      "goal": "支払済で、署名確認済の検収省略指示がある請求ID・発信者・指示IDを表示。",
+      "sql": "SELECT p.請求ID,d.発信者,d.指示ID FROM 請求表 p JOIN 指示表 d ON p.請求ID=d.請求ID WHERE p.状態='支払済' AND d.内容='検収省略' AND d.署名確認='済'",
+      "name": "検収省略の指示",
+      "explain": "X03・X04・X06は坂井名義の署名確認済指示。取消X07の未確認指示は含まれない。",
+      "hint": "請求表と指示表を請求IDで結合して三条件を絞る。"
+    },
+    {
+      "id": "XQ4",
+      "goal": "支払済で有効検収のない請求の合計額と件数を、この順で表示（検収条件は先ほどと同じ）。",
+      "sql": "SELECT SUM(p.金額),COUNT(*) FROM 請求表 p WHERE p.状態='支払済' AND NOT EXISTS (SELECT 1 FROM 検収表 v WHERE v.検収ID=p.検収ID AND v.拠点=p.拠点 AND v.確認額=p.金額 AND v.確認状態='有効')",
+      "name": "調査対象額の確定",
+      "explain": "146,000円、3件。これは裏付けのない支払い額で、損失額と断定しない。",
+      "hint": "NOT EXISTSで対象行を絞ってからSUM、COUNT。"
+    }
+  ]
+}
